@@ -1,0 +1,163 @@
+import time
+import math
+import board
+import busio
+import multiprocessing as mp
+from adafruit_ina219 import INA219         # Power/Current sensor
+from adafruit_mlx90614 import MLX90614     # IR temperature sensor
+from adafruit_sht31d import SHT31D         # Humidity/temperature sensor
+
+# --- I2C Setup ---
+i2c = busio.I2C(board.SCL, board.SDA)
+
+# --- INA219 Setup ---
+ina219 = INA219(i2c)
+ina219.set_calibration_32V_2A()   # Calibrate INA219 for 32V, 2A range
+
+# --- MLX90614 Setup ---
+mlx = MLX90614(i2c)
+
+# --- SHT31-D Setup ---
+sht31 = SHT31D(i2c)
+
+# --- Timing ---
+TOTAL_DURATION_S = 8 * 60 * 60   # Total test duration = 8 hours
+INTERVAL_DURATION_S = 60         # Print data every 1 minute
+
+# --- Benchmark Reset ---
+def reset_benchmark_stats(shared_stats, lock):
+    """Reset performance statistics for each interval"""
+    with lock:
+        shared_stats["min_time"] = float("inf")  # Set to infinity
+        shared_stats["max_time"] = 0.0
+        shared_stats["total_time"] = 0.0
+        shared_stats["cycles"] = 0
+
+# Shunt resistor value for INA219 current sensing
+SHUNT_RESISTANCE = 0.10  # ohms, "R100" = 0.10 Ω
+
+def print_sensor_data():
+    """Read and print sensor data from INA219, MLX90614, and SHT31-D"""
+    current_mA = ina219.current
+    v_shunt_mV = current_mA * SHUNT_RESISTANCE  # Calculate shunt voltage
+
+    print("--- Sensor Readings ---")
+    print(f"Bus Voltage:   {ina219.bus_voltage:.2f} V")
+    print(f"Shunt Voltage: {v_shunt_mV:.2f} mV")
+    print(f"Load Voltage:  {ina219.bus_voltage + (v_shunt_mV / 1000):.2f} V")  
+    print(f"Current:       {current_mA:.2f} mA")      
+    print(f"Power:         {ina219.bus_voltage * (current_mA / 1000.0):.2f} W") 
+    print(f"MLX Object Temp: {mlx.object_temperature:.2f} C")
+    print(f"MLX Ambient Temp: {mlx.ambient_temperature:.2f} C")
+    print(f"SHT31 Humidity: {sht31.relative_humidity:.2f} %")
+    print("-----------------------")
+
+# --- Benchmark Print ---
+def print_benchmark_data(shared_stats, lock):
+    """Print performance benchmark statistics"""
+    with lock:
+        last_time = shared_stats.get("last_time", 0.0)
+        min_time = shared_stats.get("min_time", float("inf"))
+        max_time = shared_stats.get("max_time", 0.0)
+        total_time = shared_stats.get("total_time", 0.0)
+        cycles = shared_stats.get("cycles", 0)
+
+    print("--- Performance Benchmark ---")
+    print(f"Last Cycle Time: {last_time:.6f} s")
+    print(f"Min Cycle Time:  {min_time:.6f} s")
+    print(f"Max Cycle Time:  {max_time:.6f} s")
+    avg_time = total_time / cycles if cycles > 0 else 0
+    print(f"Avg Cycle Time:  {avg_time:.6f} s")
+    print(f"Cycles in Last Minute: {cycles}")
+    print("-----------------------------")
+
+# --- Worker Process ---
+def workload(shared_stats, lock, stop_event, loop_size):
+    """
+    Synthetic workload to stress CPU:
+    Runs heavy math operations (sin, cos, tan, sqrt)
+    to generate computational load and benchmark performance.
+    """
+    while not stop_event.is_set():
+        compute_start = time.perf_counter()
+        complex_result = 1.0
+        for i in range(loop_size):
+            val = (complex_result +
+                   math.sin(i * 0.001) *
+                   math.cos(i * 0.002) +
+                   math.tan(i * 0.003))
+            if val < 0:
+                val = -val   # Keep value positive
+            complex_result = math.sqrt(val)
+            if complex_result > 1_000_000.0:
+                complex_result = 1.0  # Reset if runaway
+        compute_end = time.perf_counter()
+
+        # Calculate elapsed workload time
+        elapsed = compute_end - compute_start
+        with lock:
+            shared_stats["last_time"] = elapsed
+            shared_stats["min_time"] = min(shared_stats["min_time"], elapsed)
+            shared_stats["max_time"] = max(shared_stats["max_time"], elapsed)
+            shared_stats["total_time"] += elapsed
+            shared_stats["cycles"] += 1
+
+# --- Main Execution ---
+if __name__ == "__main__":
+    print("--- Raspberry Pi 5 Endurance Test ---")
+    print("Test started. Monitoring every 1 minute.")
+
+    # Shared memory for multiprocessing
+    manager = mp.Manager()
+    shared_stats = manager.dict()
+    lock = mp.Lock()
+    stop_event = mp.Event()
+    reset_benchmark_stats(shared_stats, lock)
+
+    # Start worker processes for parallel load
+    workers = []
+    num_workers = 2        # Number of CPU cores to stress
+    loop_size = 12000      # Workload loop size (adjusts load intensity)
+    for _ in range(num_workers):
+        p = mp.Process(target=workload, args=(shared_stats, lock, stop_event, loop_size))
+        workers.append(p)
+        p.start()
+
+    start_time = time.time()
+    last_interval_time = start_time
+
+    try:
+        while True:
+            current_time = time.time()
+            elapsed_time = current_time - start_time
+
+            # End test after total duration
+            if elapsed_time >= TOTAL_DURATION_S:
+                print("\n**************************************")
+                print("8-HOUR ENDURANCE TEST COMPLETED!")
+                print("**************************************")
+                print_sensor_data()
+                print_benchmark_data(shared_stats, lock)
+                stop_event.set()
+                break
+
+            # Print report every 1 minute
+            if current_time - last_interval_time >= INTERVAL_DURATION_S:
+                elapsed_seconds = int(elapsed_time)
+                current_hour = elapsed_seconds // 3600
+                current_minute = (elapsed_seconds % 3600) // 60
+
+                print(f"\n--- Interval Report: {current_hour}h {current_minute}m ---")
+                print_sensor_data()
+                print_benchmark_data(shared_stats, lock)
+
+                # Reset performance stats for next interval
+                reset_benchmark_stats(shared_stats, lock)
+
+                last_interval_time += INTERVAL_DURATION_S
+
+    finally:
+        # Stop all worker processes cleanly
+        stop_event.set()
+        for p in workers:
+            p.join()

@@ -1,0 +1,200 @@
+--- Raspberry Pi 5 Endurance Test (Safe Load) ---
+Test started. Monitoring every 1 minute.
+
+--- Interval Report: 0h 1m ---
+--- Sensor Readings ---
+Bus Voltage: 4.96 V
+Shunt Voltage: 46.31 mV
+Load Voltage: 4.96 V
+Power: 2.30 W
+Current: 463.10 mA (77.18%)
+MLX Object Temp: 32.09 C
+MLX Ambient Temp: 29.13 C
+Junction Temp: 78.09 C (91.87%)
+SHT31 Humidity: 43.49%
+--- Performance Benchmark ---
+Last Cycle Time: 0.004863 s
+Min Cycle Time: 0.004838 s
+Max Cycle Time: 0.011925 s
+Avg Cycle Time: 0.005203 s
+Cycles in Last Minute: 21952
+
+--- Interval Report: 0h 2m ---
+--- Sensor Readings ---
+Bus Voltage: 4.93 V
+Shunt Voltage: 46.40 mV
+Load Voltage: 4.96 V
+Power: 2.29 W
+Current: 464.00 mA (77.33%)
+MLX Object Temp: 31.53 C
+MLX Ambient Temp: 28.53 C
+Junction Temp: 77.33 C (90.98%)
+SHT31 Humidity: 43.51%
+--- Performance Benchmark ---
+Last Cycle Time: 0.004928 s
+Min Cycle Time: 0.004845 s
+Max Cycle Time: 0.012004 s
+Avg Cycle Time: 0.005294 s
+Cycles in Last Minute: 21556
+
+--- Interval Report: 0h 3m ---
+--- Sensor Readings ---
+Bus Voltage: 4.93 V
+Shunt Voltage: 53.73 mV
+Load Voltage: 4.95 V
+Power: 2.65 W
+Current: 537.30 mA (89.55%)
+MLX Object Temp: 31.71 C
+MLX Ambient Temp: 28.37 C
+Junction Temp: 84.71 C (99.66%)
+SHT31 Humidity: 43.45%
+--- Performance Benchmark ---
+Last Cycle Time: 0.004869 s
+Min Cycle Time: 0.004845 s
+Max Cycle Time: 0.012011 s
+Avg Cycle Time: 0.005337 s
+Cycles in Last Minute: 21370
+
+--- Interval Report: 0h 4m ---
+--- Sensor Readings ---
+Bus Voltage: 4.94 V
+Shunt Voltage: 45.59 mV
+Load Voltage: 4.97 V
+Power: 2.25 W
+Current: 455.90 mA (75.98%)
+MLX Object Temp: 31.55 C
+MLX Ambient Temp: 28.05 C
+Junction Temp: 76.55 C (90.06%)
+SHT31 Humidity: 43.64%
+--- Performance Benchmark ---
+Last Cycle Time: 0.005317 s
+Min Cycle Time: 0.004847 s
+Max Cycle Time: 0.011985 s
+Avg Cycle Time: 0.005302 s
+Cycles in Last Minute: 21486
+
+--- Interval Report: 0h 5m ---
+--- Sensor Readings ---
+Bus Voltage: 4.94 V
+Shunt Voltage: 46.36 mV
+Load Voltage: 4.94 V
+Power: 2.29 W
+Current: 463.60 mA (77.26%)
+MLX Object Temp: 31.47 C
+MLX Ambient Temp: 27.69 C
+Junction Temp: 77.27 C (90.90%)
+SHT31 Humidity: 43.35%
+--- Performance Benchmark ---
+Last Cycle Time: 0.004863 s
+Min Cycle Time: 0.004848 s
+Max Cycle Time: 0.012260 s
+Avg Cycle Time: 0.005340 s
+Cycles in Last Minute: 21263
+
+--- Interval Report: 0h 6m ---
+--- Sensor Readings ---
+Bus Voltage: 4.94 V
+Shunt Voltage: 46.56 mV
+Load Voltage: 4.97 V
+Power: 2.30 W
+Current: 465.60 mA (77.60%)
+MLX Object Temp: 31.25 C
+MLX Ambient Temp: 27.47 C
+Junction Temp: 77.25 C (90.88%)
+SHT31 Humidity: 43.56%
+--- Performance Benchmark ---
+Last Cycle Time: 0.011684 s
+Min Cycle Time: 0.004848 s
+Max Cycle Time: 0.011813 s
+Avg Cycle Time: 0.005380 s
+Cycles in Last Minute: 21256
+
+--- Interval Report: 0h 7m ---
+--- Sensor Readings ---
+Bus Voltage: 4.93 V
+Shunt Voltage: 46.16 mV
+Load Voltage: 4.96 V
+Power: 2.28 W
+Current: 461.60 mA (76.93%)
+MLX Object Temp: 31.33 C
+MLX Ambient Temp: 27.49 C
+Junction Temp: 77.93 C (91.68%)
+SHT31 Humidity: 43.72%
+--- Performance Benchmark ---
+Last Cycle Time: 0.005044 s
+Min Cycle Time: 0.004846 s
+Max Cycle Time: 0.012067 s
+Avg Cycle Time: 0.005340 s
+Cycles in Last Minute: 21421
+
+--- Interval Report: 0h 8m ---
+--- Sensor Readings ---
+Bus Voltage: 4.92 V
+Shunt Voltage: 46.39 mV
+Load Voltage: 4.96 V
+Power: 2.28 W
+Current: 463.90 mA (77.31%)
+MLX Object Temp: 30.87 C
+MLX Ambient Temp: 27.35 C
+Junction Temp: 76.47 C (89.96%)
+SHT31 Humidity: 43.54%
+--- Performance Benchmark ---
+Last Cycle Time: 0.004862 s
+Min Cycle Time: 0.004845 s
+Max Cycle Time: 0.011913 s
+Avg Cycle Time: 0.005407 s
+Cycles in Last Minute: 21121
+
+--- Interval Report: 0h 9m ---
+--- Sensor Readings ---
+Bus Voltage: 4.95 V
+Shunt Voltage: 45.65 mV
+Load Voltage: 4.97 V
+Power: 2.26 W
+Current: 456.50 mA (76.08%)
+MLX Object Temp: 31.85 C
+MLX Ambient Temp: 27.95 C
+Junction Temp: 76.05 C (89.47%)
+SHT31 Humidity: 43.73%
+--- Performance Benchmark ---
+Last Cycle Time: 0.005442 s
+Min Cycle Time: 0.004848 s
+Max Cycle Time: 0.012519 s
+Avg Cycle Time: 0.005535 s
+Cycles in Last Minute: 20661
+
+--- Interval Report: 0h 10m ---
+--- Sensor Readings ---
+Bus Voltage: 4.94 V
+Shunt Voltage: 46.56 mV
+Load Voltage: 4.95 V
+Power: 2.30 W
+Current: 465.60 mA (77.60%)
+MLX Object Temp: 32.99 C
+MLX Ambient Temp: 29.63 C
+Junction Temp: 78.99 C (92.93%)
+SHT31 Humidity: 43.53%
+--- Performance Benchmark ---
+Last Cycle Time: 0.005067 s
+Min Cycle Time: 0.004851 s
+Max Cycle Time: 0.011867 s
+Avg Cycle Time: 0.006014 s
+Cycles in Last Minute: 18998
+
+--- Interval Report: 0h 11m ---
+--- Sensor Readings ---
+Bus Voltage: 5.05 V
+Shunt Voltage: 32.70 mV
+Load Voltage: 5.06 V
+Power: 1.65 W
+Current: 327.00 mA (54.50%)
+MLX Object Temp: 34.07 C
+MLX Ambient Temp: 30.99 C
+Junction Temp: 67.07 C (78.91%)
+SHT31 Humidity: 43.38%
+--- Performance Benchmark ---
+Last Cycle Time: 0.011680 s
+Min Cycle Time: 0.004920 s
+Max Cycle Time: 0.016239 s
+Avg Cycle Time: 0.006137 s
+Cycles in Last Minute: 18556
